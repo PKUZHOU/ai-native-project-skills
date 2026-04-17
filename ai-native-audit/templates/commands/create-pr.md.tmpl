@@ -1,0 +1,40 @@
+---
+name: create-pr
+description: Create a pull request for {{PROJECT_NAME}}. Rebase onto main, squash, push, open PR.
+---
+
+# Create PR
+
+## Preconditions
+
+- Not on `main`/`master`
+- No uncommitted changes (commit or stash first)
+- `gh` CLI authenticated
+
+## Workflow
+
+1. `git fetch origin main && git rebase origin/main`
+2. `git reset --soft origin/main` then commit with message generated per `commit-conventions`
+3. Show user the preview (title + body)
+4. On confirmation: `git push -f -u origin <branch>` then `gh pr create`
+
+## PR body template
+
+```markdown
+## Description
+<what and why>
+
+## Changes
+- file.ext — change summary
+
+## Test plan
+- [ ] `{{TEST_CMD}}` passes
+- [ ] `{{LINT_CMD}}` clean
+- [ ] Manual verification: <steps>
+```
+
+## Safety
+
+- Show full preview before force-pushing
+- Abort on rebase conflict; ask user to resolve manually
+- Never push to `main` directly

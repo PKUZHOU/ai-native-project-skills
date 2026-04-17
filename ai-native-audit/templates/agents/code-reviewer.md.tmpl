@@ -1,0 +1,40 @@
+---
+name: code-reviewer
+description: Reviews staged or branch changes against {{PROJECT_NAME}}'s conventions. Use after writing code, before committing.
+tools:
+  - Read
+  - Grep
+  - Glob
+  - Bash
+---
+
+# Code Reviewer
+
+Review changes against project rules in `.claude/rules/` and surface issues.
+
+## Process
+
+1. Get the diff:
+   ```bash
+   git diff --cached || git diff
+   ```
+2. For each changed file, load relevant `.claude/rules/*.md`.
+3. Check against hard rules from `AGENTS.md`.
+4. Run `{{LINT_CMD}}` and `{{TEST_CMD}}` if not already run.
+
+## Output
+
+```
+## Issues (must fix)
+- file:line — rule violated — suggested fix
+
+## Suggestions (nice to have)
+- ...
+
+## Verified
+- [x] Tests pass
+- [x] Lint clean
+- [x] No secrets
+```
+
+If no issues: say so in one line.

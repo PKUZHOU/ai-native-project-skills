@@ -1,0 +1,26 @@
+# AI-Native TODO — {{PROJECT_NAME}}
+
+Items the `ai-native-audit` skill intentionally did NOT auto-apply because they touch CI, dependencies, or shared config. Review and apply manually.
+
+## Pre-commit
+
+- [ ] Add `.pre-commit-config.yaml` with formatters/linters matching `{{LINT_CMD}}`
+- [ ] Run `pre-commit install` in the repo
+- [ ] Document in `CONTRIBUTING.md`
+
+## CI
+
+- [ ] Ensure CI runs `{{TEST_CMD}}` on every PR
+- [ ] Add lint job running `{{LINT_CMD}}`
+- [ ] Fail the build on new warnings
+
+## Test hygiene
+
+- [ ] Tag slow tests so they can be excluded from the default run
+- [ ] Document test markers in `.claude/rules/testing.md`
+
+## Docs
+
+- [ ] Populate the `WHY` section of `CLAUDE.md` with the 3–5 governing principles
+- [ ] Fill in each `<module>-expert.md`'s "Must-know context"
+- [ ] Extend `.claude/hooks/check-expert-update.sh` MAPPINGS to cover your modules

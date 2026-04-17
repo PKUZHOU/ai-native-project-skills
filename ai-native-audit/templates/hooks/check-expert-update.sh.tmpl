@@ -1,0 +1,36 @@
+#!/bin/bash
+# Hook: remind the agent to load the matching domain-expert agent when code
+# in a particular module changes. Called via PostToolUse on Write|Edit.
+
+if ! command -v jq &> /dev/null; then
+    exit 0
+fi
+
+INPUT=$(cat)
+FILE_PATH=$(echo "$INPUT" | jq -r '.tool_input.file_path // empty')
+
+if [ -z "$FILE_PATH" ]; then
+    exit 0
+fi
+
+# Module → expert mappings. Extend this as experts are added.
+# Lines follow: <path-substring>|<expert-file>|<human-label>
+MAPPINGS=(
+    # e.g. "src/auth/|auth-expert.md|Auth"
+    # e.g. "src/billing/|billing-expert.md|Billing"
+)
+
+for entry in "${MAPPINGS[@]}"; do
+    IFS='|' read -r pattern expert label <<< "$entry"
+    if [[ "$FILE_PATH" == *"$pattern"* ]]; then
+        echo ""
+        echo "────────────────────────────────────────────────────"
+        echo "📝 Expert update reminder"
+        echo "────────────────────────────────────────────────────"
+        echo "Modified: $FILE_PATH"
+        echo "Consider loading: .claude/agents/$expert ($label)"
+        echo "────────────────────────────────────────────────────"
+        echo ""
+        break
+    fi
+done

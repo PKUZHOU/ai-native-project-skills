@@ -1,0 +1,19 @@
+---
+name: review-pr
+description: Structured PR review workflow for {{PROJECT_NAME}}.
+---
+
+# review-pr skill
+
+Invoked by `/review-pr`. See `.claude/commands/review-pr.md` for the workflow.
+
+## Review dimensions
+
+1. **Correctness** — does the code do what the PR description says?
+2. **Conventions** — rules under `.claude/rules/` respected?
+3. **Tests** — new behavior covered?
+4. **Risk** — any breaking API changes, migrations, security concerns?
+
+## Output
+
+Post a single review comment with `Blocking` / `Non-blocking` / `Verified` sections.

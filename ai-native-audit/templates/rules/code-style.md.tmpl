@@ -1,0 +1,35 @@
+# Code Style Rules — {{PROJECT_NAME}}
+
+Rules beyond `{{LINT_CMD}}`.
+
+## Design patterns
+
+- **Composition over inheritance** — prefer delegation to deep class hierarchies
+- Keep inheritance ≤2 levels where reasonable
+- Mixins sparingly; prefer explicit delegation
+
+## Logging
+
+- Use the project logger, NOT `print` or bare stdlib logging
+- Descriptive logger names (PascalCase): `getLogger("AuthGateway")` not `getLogger(__name__)`
+- Levels: DEBUG trace / INFO milestone / WARNING recoverable / ERROR needs attention
+
+## Naming
+
+| Kind | Pattern | Example |
+|------|---------|---------|
+| Config class | `XxxConfig` | `AuthConfig` |
+| Service class | `XxxService` | `BillingService` |
+| Factory func | `make_xxx` or `build_xxx` | |
+
+## Imports
+
+- Group: stdlib → third-party → local
+- No wildcard imports (`from x import *`)
+- Explicit over implicit re-exports
+
+## Performance
+
+- Avoid hot-path allocations in loops
+- Batch I/O where available
+- Document `O(n²)+` algorithms

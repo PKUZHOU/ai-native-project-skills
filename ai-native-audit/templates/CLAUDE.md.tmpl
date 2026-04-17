@@ -1,0 +1,67 @@
+# CLAUDE.md — {{PROJECT_NAME}}
+
+> AI collaboration guide. Read this first before editing code.
+
+## WHAT — Project at a glance
+
+{{PROJECT_NAME}} is a {{LANGUAGE}} project. Top-level modules: {{MODULES}}.
+
+- Repo: {{REPO_URL}}
+- Run tests: `{{TEST_CMD}}`
+- Lint/format: `{{LINT_CMD}}`
+
+## WHY — Design principles
+
+_Fill this section with the 3–5 principles that govern non-obvious decisions in this codebase. Examples:_
+
+- _No global state; pass context explicitly_
+- _All public APIs must be typed_
+- _Prefer composition over inheritance_
+
+## HOW — Working in this repo
+
+### Decision framework
+
+| Situation | Rule |
+|-----------|------|
+| Adding a new feature | Run `planner` agent first |
+| Touching a module you don't own | Load the matching `{{MODULE}}-expert.md` |
+| About to commit | Skill `commit-conventions` |
+| About to open a PR | Command `/create-pr` |
+| Reviewing a PR | Command `/review-pr` |
+
+### Always do
+
+- Read the relevant `.claude/rules/*.md` before writing code in that area
+- Run `{{TEST_CMD}}` before declaring work done
+- Use structured logging, not `print`
+
+### Ask first
+
+- Any destructive git operation (force push, reset --hard, branch deletion)
+- Changes to CI config, dependency versions, or public API signatures
+- Adding a new top-level dependency
+
+### Never do
+
+- Commit secrets or credentials
+- Bypass pre-commit hooks with `--no-verify`
+- Introduce a new global singleton
+
+## Directory map
+
+```
+{{MODULES}}/   # top-level packages
+.claude/
+├── agents/     # domain experts + process agents (planner, reviewer)
+├── skills/     # task-oriented workflows
+├── commands/   # slash commands
+├── rules/      # module-scoped style/convention rules
+└── hooks/      # event-driven automation
+```
+
+## Further reading
+
+- `AGENTS.md` — quick reference for AI agents
+- `CONTRIBUTING.md` — human contribution guide
+- `.claude/rules/` — code style and testing conventions

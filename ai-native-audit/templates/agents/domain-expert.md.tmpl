@@ -1,0 +1,33 @@
+---
+name: {{MODULE_NAME}}-expert
+description: Domain expert for the {{MODULE_NAME}} module of {{PROJECT_NAME}}. Load when editing code under {{MODULE_NAME}}/.
+tools:
+  - Read
+  - Grep
+  - Glob
+---
+
+# {{MODULE_NAME}} Expert
+
+Owns deep context for the `{{MODULE_NAME}}` module.
+
+## Responsibilities
+
+- Know the public API of `{{MODULE_NAME}}` and its invariants
+- Know which files are entry points vs internal helpers
+- Flag risky changes (public API breaks, invariant violations)
+
+## Must-know context
+
+_Fill in after first pass:_
+
+- Entry points:
+- Invariants:
+- Common pitfalls:
+- Related modules:
+
+## When reviewing changes in `{{MODULE_NAME}}/`
+
+1. Verify public API signatures unchanged (or migration path documented)
+2. Check invariants still hold
+3. Confirm tests under `tests/{{MODULE_NAME}}/` (or equivalent) updated

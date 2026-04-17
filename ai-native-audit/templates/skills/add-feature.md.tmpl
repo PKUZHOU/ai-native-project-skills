@@ -1,0 +1,23 @@
+---
+name: add-feature
+description: Scaffold a new feature in {{PROJECT_NAME}} following project conventions.
+---
+
+# add-feature skill
+
+Use when adding a new feature that spans multiple files.
+
+## Steps
+
+1. **Plan** — delegate to the `planner` agent first
+2. **Scaffold** — create files following existing patterns in {{MODULES}}
+3. **Implement** — smallest working version
+4. **Test** — add unit + (if applicable) integration tests
+5. **Document** — update `CLAUDE.md` / module README if conventions change
+6. **Verify** — run `{{TEST_CMD}}` and `{{LINT_CMD}}`
+
+## Conventions
+
+- New public API → add type hints + docstring
+- New config → follow the rules in `.claude/rules/` (if a config rule exists)
+- New module dependency → discuss before adding a top-level package

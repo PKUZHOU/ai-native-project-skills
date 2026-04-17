@@ -1,0 +1,39 @@
+---
+name: review-pr
+description: Structured review of a PR in {{PROJECT_NAME}} using the code-reviewer agent and domain experts.
+---
+
+# Review PR
+
+## Usage
+
+```
+/review-pr [<pr-number>]
+```
+
+Defaults to the PR for the current branch.
+
+## Workflow
+
+1. `gh pr view <num> --json files,title,body`
+2. Group changed files by top-level module ({{MODULES}})
+3. For each module, delegate to its `<module>-expert` agent if one exists
+4. Delegate to `code-reviewer` agent for global checks
+5. Aggregate findings into a single review comment:
+
+```markdown
+## Summary
+<overall verdict>
+
+## Blocking
+- <issue>
+
+## Non-blocking
+- <suggestion>
+
+## Verified
+- [x] Tests pass
+- [x] Lint clean
+```
+
+6. Ask user before posting: `gh pr review --comment --body "..."`.

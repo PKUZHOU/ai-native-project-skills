@@ -1,0 +1,24 @@
+# Contributing to {{PROJECT_NAME}}
+
+## Human contributors
+
+1. Fork, branch, PR against `main`
+2. Run `{{TEST_CMD}}` before pushing
+3. Follow commit conventions (see `.claude/skills/commit-conventions/`)
+
+## AI-assisted development
+
+This repo is instrumented for AI agents (Claude Code, Cursor, etc.):
+
+- `CLAUDE.md` — primary agent guide
+- `AGENTS.md` — quick reference
+- `.claude/` — agents, skills, commands, rules, hooks
+
+If you use an AI assistant, point it at `CLAUDE.md` first. The `/create-pr` command automates the PR flow end-to-end.
+
+## PR checklist
+
+- [ ] Tests pass: `{{TEST_CMD}}`
+- [ ] Lint clean: `{{LINT_CMD}}`
+- [ ] CLAUDE.md updated if you changed conventions
+- [ ] New public API documented

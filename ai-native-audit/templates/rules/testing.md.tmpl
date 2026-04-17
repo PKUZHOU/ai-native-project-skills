@@ -1,0 +1,25 @@
+# Testing Rules — {{PROJECT_NAME}}
+
+## Commands
+
+- Full suite: `{{TEST_CMD}}`
+- Lint: `{{LINT_CMD}}`
+
+## Conventions
+
+- Every new public function gets a test
+- Tests live next to the module or under `tests/<module>/`
+- Mark slow tests explicitly (framework-dependent: `@pytest.mark.slow`, `#[ignore]`, etc.)
+- Integration tests hit real dependencies; unit tests don't need to
+
+## Before committing
+
+- [ ] `{{TEST_CMD}}` passes locally
+- [ ] No skipped tests added without a comment explaining why
+- [ ] New test asserts behavior, not implementation details
+
+## Forbidden
+
+- Committing `.only` / `fdescribe` / focused tests
+- Mocking the thing under test
+- Tests that depend on execution order

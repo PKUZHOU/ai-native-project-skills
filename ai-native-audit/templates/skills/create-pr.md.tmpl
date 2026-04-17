@@ -1,0 +1,22 @@
+---
+name: create-pr
+description: Workflow skill for creating a PR in {{PROJECT_NAME}}. See also the /create-pr command.
+---
+
+# create-pr skill
+
+This skill is invoked by the `/create-pr` command. See `.claude/commands/create-pr.md` for the full workflow.
+
+## Quick reference
+
+1. Rebase onto `origin/main`
+2. Squash commits since `origin/main` into one
+3. Generate commit message via `commit-conventions`
+4. Force-push to origin
+5. `gh pr create` with templated body
+
+## Guardrails
+
+- Never run from `main`
+- Show preview before force-push
+- Abort on rebase conflict

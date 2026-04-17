@@ -1,0 +1,24 @@
+---
+name: gen-commit-msg
+description: Generate a Conventional Commits message from staged changes in {{PROJECT_NAME}}.
+---
+
+# Generate Commit Message
+
+## Process
+
+1. `git diff --cached --name-only`
+2. `git diff --cached`
+3. Categorize: `feat` | `fix` | `docs` | `refactor` | `test` | `chore` | `perf`
+4. Infer scope from changed paths (map top-level dirs in {{MODULES}} to scope names)
+5. Output:
+
+```
+<type>(<scope>): <imperative subject under 70 chars>
+
+<optional body: why, not what>
+
+Refs: #<issue>
+```
+
+Do NOT include `Co-Authored-By` unless the user asks.

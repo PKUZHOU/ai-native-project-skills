@@ -1,0 +1,41 @@
+# AGENTS.md — Quick reference for AI agents
+
+Terse operational reference. For deep context, read `CLAUDE.md`.
+
+## Tech stack
+
+- Language: {{LANGUAGE}}
+- Modules: {{MODULES}}
+- Test: `{{TEST_CMD}}`
+- Lint: `{{LINT_CMD}}`
+
+## Hard rules (non-negotiable)
+
+- Never commit without running `{{TEST_CMD}}`
+- Never modify files under `.git/`, `node_modules/`, `.venv/`
+- Never bypass pre-commit (`--no-verify`)
+- Never introduce new global state
+- Never log secrets or tokens
+
+## Soft conventions
+
+- Prefer editing existing files to creating new ones
+- Add tests for any new public function
+- Keep functions under ~60 lines where reasonable
+- Group imports: stdlib → third-party → local
+
+## Agent routing
+
+| Task | Use |
+|------|-----|
+| Multi-file change plan | agent `planner` |
+| Code review | agent `code-reviewer` |
+| Work inside module `X` | agent `X-expert` (if exists) |
+| Create PR | command `/create-pr` |
+| Generate commit msg | command `/gen-commit-msg` |
+
+## Skills available
+
+- `create-pr` — rebase, squash, push, open PR
+- `review-pr` — structured review with domain expert routing
+- `add-feature` — scaffold a new feature following project conventions
